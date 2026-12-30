@@ -34,7 +34,7 @@ BG_KEYS = ('chat_bg', 'main_bg', 'passcode_bg', 'flat_list')
 
 def catalog():
     """받기 링크에 쓰는 이름 -> 테마."""
-    return {themes.file_slug(t): t for t in themes.THEMES}
+    return {themes.file_slug(t): t for t in themes.THEMES if not t.get('ios_only')}
 
 
 def pick(cat, slug, what):

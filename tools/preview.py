@@ -614,6 +614,8 @@ def _render(t):
                        ('passcode', passcode), ('splash', splash)):
         # 무손실 WebP. PNG 와 화질이 같고 크기는 60% 다. 손실 압축은 3배로 확대하면
         # 매끈한 그라데이션(유리 다크 바탕)에 옅은 얼룩이 보여서 안 쓴다.
+        if kind == 'splash' and t.get('ios_only'):
+            continue
         shrink(draw(t)).save(os.path.join(gen.ASSETS, 'preview-%s-%s.webp' % (slug, kind)),
                              lossless=True, method=6)
     return slug
@@ -653,7 +655,7 @@ PAGE = """<!doctype html>
 <h1>카카오톡 테마 미리보기</h1>
 <p class="note">python tools/gen.py 가 만든다. 팔레트를 고치고 다시 돌리면 이 페이지도 갱신된다.<br>
 실행화면은 안드로이드에만 있는 화면이다. iOS 테마 규격에는 스플래시 블록이 없다.<br>
-아래 다운로드 링크는 build.ps1 을 돌린 뒤에만 동작한다.<br>
+ImageGen의 클로버 우체국은 iOS에서 먼저 이용할 수 있습니다. 기존 로컬 링크는 build.ps1 실행 후 동작합니다.<br>
 배경과 말풍선을 따로 골라 섞으려면 <a href="make.html" style="color:#4FD1B0">커스텀 테마 제작</a>.</p>
 %s
 </html>
@@ -663,8 +665,7 @@ CARD = """<section class="card">
   <h2>%(name)s <small>%(key)s</small></h2>
   <div class="chips">%(chips)s</div>
   <div class="shots">%(shots)s</div>
-  <p class="dl"><a href="../dist/iOS/%(slug)s.ktheme">iOS .ktheme</a> &middot;
-     <a href="../dist/android/%(slug)s.apk">Android .apk</a></p>
+  <p class="dl">%(links)s</p>
 </section>"""
 
 
@@ -922,6 +923,19 @@ def category_doc(T, cat, note, members):
     return '\n'.join(out) + '\n'
 
 
+def links(t, slug, gallery=False):
+    if t.get('ios_only'):
+        return f'<a href="{IOS}{slug}.ktheme">iOS 다운로드</a> · Android 준비 중'
+    if gallery:
+        return (f'<a href="../dist/iOS/{slug}.ktheme">iOS .ktheme</a> &middot;\n'
+                f'     <a href="../dist/android/{slug}.apk">Android .apk</a>')
+    return f'<a href="{IOS}{slug}.ktheme">iOS</a> · <a href="{ANDROID}{slug}.apk">Android</a>'
+
+
+def shots_for(t):
+    return [pair for pair in SHOTS if not (t.get('ios_only') and pair[0] == 'splash')]
+
+
 def _family_block(T, name, members, img):
     """계열 하나의 상세. 변형 표와 접어둔 화면들. img 는 assets 까지의 상대 경로다."""
     out = ['<a name="%s"></a>' % slug(name), '']
@@ -944,22 +958,23 @@ def _family_block(T, name, members, img):
             out.append('<td width="%d%%" align="center">'
                        '<img src="%spreview-%s-chat.webp" width="%d"><br>'
                        '<b>%s</b><br><sub>%s</sub><br>'
-                       '<a href="%s%s.ktheme">iOS</a> · <a href="%s%s.apk">Android</a>'
+                       '%s'
                        '</td>'
                        % (cell, img, T.file_slug(m), W_VARIANT, m['variant'], m['note'],
-                          IOS, T.file_slug(m), ANDROID, T.file_slug(m)))
+                          links(m, T.file_slug(m))))
         out.append('</tr>')
     out.append('</table>')
     out.append('')
 
-    out.append('<details><summary>화면 더 보기 (목록 · 잠금화면 · 실행화면)</summary>')
+    extra = ' · 실행화면' if any(not m.get('ios_only') for m in members) else ''
+    out.append(f'<details><summary>화면 더 보기 (목록 · 잠금화면{extra})</summary>')
     out.append('')
     for m in members:
         out.append('**%s** — %s' % (m['variant'], m['note']))
         out.append('')
         out.append(' '.join(
             '<img src="%spreview-%s-%s.webp" width="%d">' % (img, T.file_slug(m), kind, W_DETAIL)
-            for kind, _ in SHOTS if kind != 'chat'))
+            for kind, _ in shots_for(m) if kind != 'chat'))
         out.append('')
     out.append('</details>')
     out.append('')
@@ -1011,7 +1026,7 @@ def mixable(t):
     배경 그림만 갈아끼우는데, 한 장이라도 없으면 그 화면만 말풍선 쪽 테마 것이 남아
     조합이 반만 바뀐다(리퀴드 글래스 밝음·어두움은 잠금화면 배경이 없다).
     """
-    return all(t.get(k) for k in ('chat_bg', 'main_bg', 'passcode_bg'))
+    return not t.get('ios_only') and all(t.get(k) for k in ('chat_bg', 'main_bg', 'passcode_bg'))
 
 
 RECOLOR_PROBE = '#4D8CFF'   # 재 볼 때 쓰는 색. 색상만 다르면 되므로 하나면 된다
@@ -1168,9 +1183,9 @@ def generate(ts, only=None):
                         % (t[k], k) for k in ('bg', 'bg_deep', 'surface', 'accent', 'text'))
         shots = ''.join('<figure><img src="../assets/preview-%s-%s.webp" alt="%s %s">'
                         '<figcaption>%s</figcaption></figure>'
-                        % (slug, kind, t['name'], label, label) for kind, label in SHOTS)
+                        % (slug, kind, t['name'], label, label) for kind, label in shots_for(t))
         cards[t['key']] = CARD % dict(name=t['name'], key=t['key'],
-                                      slug=slug, chips=chips, shots=shots)
+                                      links=links(t, slug, gallery=True), chips=chips, shots=shots)
 
     # 갤러리도 README 와 같은 순서로 둔다. 두 곳을 다른 순서로 두면 README 에서
     # 본 것을 갤러리에서 다시 찾아야 한다.

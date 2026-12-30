@@ -134,6 +134,23 @@ powershell -ExecutionPolicy Bypass -File build-one.ps1 -Theme build-src\custom -
 
 <sub>썸네일을 누르면 카테고리 문서의 그 계열로 감</sub>
 
+**[ImageGen](docs/themes/imagegen.md)** — 이미지 생성 모델로 그린 테마
+
+<table>
+<tr>
+<td width="33%" align="center"><a href="docs/themes/imagegen.md#user-content-클로버-우체국"><img src="assets/preview-clover-post-chat.webp" width="190"></a></td>
+<td width="33%"></td>
+<td width="33%"></td>
+</tr>
+<tr>
+<td align="center"><b><a href="docs/themes/imagegen.md#user-content-클로버-우체국"><img src="assets/icon-clover-post.png" width="20" valign="middle"> 클로버 우체국</a></b><br>편지를 전하는 양모 햄스터</td>
+<td width="33%"></td>
+<td width="33%"></td>
+</tr>
+</table>
+
+<p align="right"><a href="docs/themes/imagegen.md">ImageGen 계열 1개 전부 보기 →</a></p>
+
 **[무늬](docs/themes/pattern.md)** — 바탕에 색과 도형만. 담백한 쪽
 
 <table>
@@ -276,9 +293,21 @@ powershell -ExecutionPolicy Bypass -File build-one.ps1 -Theme build-src\custom -
 
 ## 만들기
 
-원본은 [tools/themes.py](tools/themes.py) 팔레트 표 **하나뿐**임.
-CSS도 `colors.xml`도 말풍선 그림도 미리보기도 전부 거기서 나옴.
-새 테마를 만들려면 그 표에 한 덩어리 더 쓰면 됨.
+색상과 플랫폼은 [tools/themes.py](tools/themes.py)에서 관리합니다. 클로버 우체국은 [ImageGen 원본 PNG](tools/clover_art/)와 [배치 코드](tools/clover.py)를 함께 사용합니다. Android 적용 확인 전까지 iOS만 제공하며 두 플랫폼이 필요한 커스텀 목록에는 포함하지 않습니다.
+
+### 클로버 우체국 동작 확인 방법
+
+Windows에서 Python과 Pillow를 준비한 뒤 저장소 루트에서 실행합니다.
+
+```powershell
+python tools/gen.py --no-preview clover-post
+powershell -NoProfile -ExecutionPolicy Bypass -File build-one.ps1 -Theme build-src/clover-post -Dist check-dist
+python tools/check-release.py --self-test
+```
+
+빈 `check-dist`에서 시작하면 `iOS/clover-post.ktheme` 한 개가 생기고 APK는 생기지 않습니다. 검사 결과에 `release checker self-test passed`가 표시됩니다.
+
+### 전체 빌드
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File preview.ps1   # 그림 다시 그리고 브라우저로 열기

@@ -40,7 +40,7 @@ chat_bg
 
 import re
 
-VERSION = '0.39.1'
+VERSION = '0.39.2'
 
 THEMES = [
     dict(
@@ -810,6 +810,7 @@ def families():
 # '기타' 는 두지 않는다. 카테고리가 아니라 유보라서 아무도 열지 않는다.
 # 어디에도 안 맞는 계열이 생기면 카테고리를 하나 더 만든다.
 CATEGORIES = (
+    ('ImageGen', '이미지 생성 모델로 그린 테마'),
     ('무늬', '바탕에 색과 도형만. 담백한 쪽'),
     ('편안함', '채도를 낮춰 눈이 편한 쪽'),
     ('유리', '말풍선이 반투명하다'),
@@ -823,6 +824,7 @@ CATEGORIES = (
 # 카테고리 -> 카테고리 문서 파일 이름(docs/themes/<이름>.md). 영문으로 쓴다 — 한글 파일 이름은
 # 주소에서 %EB%AC%B4 처럼 깨져 보인다. 카테고리를 더하면 여기에도 한 줄 쓴다. 안 쓰면 생성이 멈춘다.
 CATEGORY_FILE = {
+    'ImageGen': 'imagegen',
     '무늬': 'pattern',
     '편안함': 'comfort',
     '유리': 'glass',
@@ -836,6 +838,7 @@ CATEGORY_FILE = {
 # 계열 이름 -> 카테고리. 새 계열을 더하면 여기에 한 줄 쓴다. 안 쓰면 생성이 멈춘다 —
 # 조용히 맨 뒤로 빠지면 README 에서 통째로 사라진 것을 한참 뒤에 안다.
 CATEGORY = {
+    '클로버 우체국': 'ImageGen',
     '먹빛 민트': '무늬',
     '크림 라떼': '무늬',
     '믹스드': '무늬',
@@ -2761,6 +2764,16 @@ def apply_category_rules():
                                      % (t['key'], s[3]['block'], v))
                 t[bg] = (s[0], s[1], s[2], dict(s[3], block=s[3].get('block', v)))
 
+
+_clover = dict(ios_only=True, key='clover293', slug='clover-post', name='클로버 우체국', family='클로버 우체국',
+         variant='배경', note='편지를 전하는 양모 햄스터', bg='#F1F1CC', bg_deep='#FFF3C8',
+         surface='#FFFCF4', pressed='#F5DBBC', border='#DAC89F', text='#442415',
+         subtext='#69432D', accent='#B1263B', accent_dim='#902133', on_accent='#FFFFFF',
+         send_text='#472312', recv_text='#432414', chat_bg='chat', main_bg='list',
+         passcode_bg='passcode', cell_alpha=.64)
+_clover['send'] = _clover['send_alt'] = ('#FFD8B7','#FFB88F')
+_clover['recv'] = _clover['recv_alt'] = ('#FFFEFA','#FBF3E6')
+THEMES.append(_clover)
 
 apply_category_rules()
 

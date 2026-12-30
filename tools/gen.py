@@ -29,6 +29,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import themes  # noqa: E402
+import clover  # noqa: E402
 import charbubble  # noqa: E402
 import motif  # noqa: E402
 from theme_name import android_resource_text, xml_comment_label  # noqa: E402
@@ -716,6 +717,8 @@ def icon(t, size=128):
       - docs/icon-<key>.png        README 의 테마 이름 왼쪽
       - Images/commonIcoTheme.png  카톡 테마 목록 (iOS 규격에 있는 자리)
     """
+    if t.get('slug') == 'clover-post':
+        return clover.icon(t, size)
     ss = 4
     W = size * ss
     light = _is_light(t)
@@ -985,6 +988,8 @@ def background(t, spec, w, h, flat=False):
     그래서 목록 배경은 그림이 아니라 질감이어야 한다. 크게 흐리고 대비를 죽인다.
     채팅방과 잠금화면은 얹히는 게 적어서 그림 그대로 쓴다.
     """
+    if t.get('slug') == 'clover-post':
+        return clover.background(spec, w, h)
     img = chat_bg(seeded(spec, t), w, h)
     list_bg = flat
     # 나무결처럼 방향만 있고 굴곡이 없는 질감은 흐리지 않는다. 어디서 잘라도
@@ -1425,7 +1430,11 @@ def build_one(t):
     # 폴더 이름이 곧 배포 파일 이름이 된다. 빌드 스크립트가 폴더명을 그대로 쓴다.
     root = os.path.join(OUT, themes.file_slug(t))
     gen_ios(t, os.path.join(root, 'ios'))
-    gen_android(t, os.path.join(root, 'android'), code=version_code(t))
+    if t.get('ios_only'):
+        with open(os.path.join(root, 'ios-only'), 'w', encoding='ascii') as marker:
+            marker.write(themes.file_slug(t))
+    else:
+        gen_android(t, os.path.join(root, 'android'), code=version_code(t))
     n = sum(len(f) for _, _, f in os.walk(root))
     extra = '  + 채팅방 배경' if t['chat_bg'] else ''
     return '%-18s %-14s 파일 %2d개%s' % (themes.file_slug(t), t['name'], n, extra)
@@ -1498,6 +1507,8 @@ def profile_image(t, idx, px):
     """기본 프로필 한 장. 캐릭터 계열은 캐릭터, 유리는 유리구슬, 나머지는 계열 모티프(tools/motif.py)."""
     if t.get('char'):
         return charbubble.profile(t, idx, px)
+    if t.get('slug') == 'clover-post':
+        return clover.profile(t, idx, px)
     if t.get('bubble_style') == 'glass':
         return motif.marble(t, idx, px)
     return motif.profile(t, idx, px)

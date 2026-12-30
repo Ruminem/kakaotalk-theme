@@ -34,6 +34,8 @@ try {
     exit 1
 }
 
+if (Test-Path -LiteralPath (Join-Path $Theme 'ios-only') -PathType Leaf) { exit 0 }
+
 try {
     & (Join-Path $root 'build-android.ps1') `
         -Source (Join-Path $Theme 'android') `

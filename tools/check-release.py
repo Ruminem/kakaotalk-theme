@@ -26,8 +26,9 @@ def expected_files(slugs=None):
         if not slugs or len(slugs) != len(set(slugs)) or not set(slugs) <= set(catalog):
             raise ValueError("sample slugs must be distinct catalog filenames")
         catalog = slugs
+    ios_only = {themes.file_slug(t) for t in themes.THEMES if t.get("ios_only")}
     return ({f"iOS/{s}.ktheme" for s in catalog}
-            | {f"android/{s}.apk" for s in catalog}
+            | {f"android/{s}.apk" for s in catalog if s not in ios_only}
             | {"android/custom-template.apk"})
 
 
@@ -77,6 +78,8 @@ def check(dist, slugs=None):
 
 
 def self_test():
+    clover = ["clover-post"]
+    assert expected_files(clover) == {"iOS/clover-post.ktheme", "android/custom-template.apk"}
     sample = [themes.file_slug(themes.THEMES[0])]
     wanted = expected_files(sample)
     with tempfile.TemporaryDirectory() as d:
@@ -94,6 +97,13 @@ def self_test():
                     z.writestr("resources.arsc", b"fixture-resources")
             return out
 
+        for name in expected_files(clover):
+            create(name)
+        assert not check(dist, clover)
+        apk = create("android/clover-post.apk")
+        assert "unexpected: android/clover-post.apk" in check(dist, clover)
+        apk.unlink()
+        (dist / "iOS/clover-post.ktheme").unlink()
         for name in wanted:
             create(name)
         assert not check(dist, sample)
