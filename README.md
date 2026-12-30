@@ -304,6 +304,12 @@ release.ps1         → 태그 + 릴리스 자산 첨부
 - 안드로이드 SDK (aapt2, zipalign, apksigner) + JDK — APK 빌드. gradle은 안 씀
 - iOS 쪽은 따로 없음. zip으로 묶는 게 전부임
 
+### 자동 검수
+
+- 푸시와 PR: **Theme CI**가 대표 테마를 실제로 빌드하고, 입력·설치 안내·iOS 조합·Android 서명·ZIP 무결성을 검사함. 배포하지 않음.
+- 전체 빌드: Actions → Theme CI → Run workflow에서 `full_build`를 선택하면 전 테마를 검사함 (배포하지 않음).
+- 로컬 릴리스: `release.ps1`이 태그를 만들기 전에 `python tools/check-release.py`로 팔레트에 맞는 파일명·개수·ZIP 무결성을 검증함.
+
 ---
 
 ## 규격 메모

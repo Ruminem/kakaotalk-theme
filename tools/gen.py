@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import themes  # noqa: E402
 import charbubble  # noqa: E402
 import motif  # noqa: E402
+from theme_name import android_resource_text, xml_comment_label  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'build-src')
@@ -1322,10 +1323,10 @@ def gen_android(t, root, code):
         f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
                 '    <string name="theme_title">%s</string>\n'
                 '    <string name="app_name">%s</string>\n</resources>\n'
-                % (t['name'], t['name']))
+                % (android_resource_text(t['name']), android_resource_text(t['name'])))
 
     lines = ['<?xml version="1.0" encoding="utf-8"?>',
-             '<!-- %s. tools/themes.py 에서 생성된다. 직접 고치지 말 것. -->' % t['name'],
+             '<!-- %s. tools/themes.py 에서 생성된다. 직접 고치지 말 것. -->' % xml_comment_label(t['name']),
              '<resources>', '']
     vals = android_colors(t)
     for (name, _token), v in zip(COLORS, vals):

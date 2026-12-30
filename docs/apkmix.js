@@ -80,15 +80,15 @@ export function patchName(arsc, filler, name) {
   let bytes = enc.encode(name);
   if (bytes.length > room.length) {
     // 자리에 안 들어가면 글자 단위로 줄인다. 반쪽 글자를 남기면 글자가 깨진다
-    let cut = name;
-    while (enc.encode(cut).length > room.length) cut = cut.slice(0, -1);
-    bytes = enc.encode(cut);
+    const chars = Array.from(name);
+    while (enc.encode(chars.join('')).length > room.length) chars.pop();
+    bytes = enc.encode(chars.join(''));
   }
   const padded = new Uint8Array(room.length).fill(0x20);  // 남는 자리는 공백
   padded.set(bytes);
   overwrite(arsc, at[0], padded);
   // 길이 두 칸. 공백은 UTF-16 으로도 한 칸이라 utf16 길이 = 글자 수 + 공백 수
-  const chars = [...new TextDecoder().decode(padded)].length;
+  const chars = new TextDecoder().decode(padded).length;
   if (chars > 127 || room.length > 127) throw new Error('이름 자리가 127 바이트를 넘는다');
   arsc[at[0] - 2] = chars;
   arsc[at[0] - 1] = room.length;

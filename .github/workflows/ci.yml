@@ -1,0 +1,170 @@
+name: Theme CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full_build:
+        description: '릴리스 전 전체 테마 빌드와 ZIP 검사 (배포하지 않음)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: theme-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: '1'
+
+jobs:
+  check:
+    runs-on: windows-latest
+    # 수동 전체 검사는 292벌을 모두 빌드한다. 보통 푸시/PR은 대표 테마만 빌드한다.
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Python 의존성
+        run: python -m pip install --disable-pip-version-check Pillow==13.0.0 PyYAML==6.0.3
+
+      - name: 입력, 팔레트, 선택, 캐시, 락 검사
+        shell: pwsh
+        run: |
+          python tools/custominput.py --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/mix.py --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check-pick.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check-cache.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check-lock.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check-custom-names.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check-release.py --self-test
+
+      - name: 설치 안내 검사
+        run: node tools/check-install.mjs
+
+      # Windows 빌드 스크립트와 Node APK 검사기가 SDK 디렉터리의 마지막 버전을
+      # 각각 고르므로, 동일한 정식 버전 하나만 있는 SDK를 사용한다.
+      - name: Android SDK 준비
+        shell: pwsh
+        run: |
+          $source = if ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { $env:ANDROID_HOME }
+          if (-not $source) { throw 'Android SDK is missing from the Windows runner' }
+          $sdk = Join-Path $env:RUNNER_TEMP 'theme-ci-sdk'
+          New-Item -ItemType Directory -Path $sdk -Force | Out-Null
+          $buildTools = '35.0.0'
+          $platform = 'android-35'
+          # 가능한 경우 러너에 미리 설치된 패키지를 사용한다.
+          $packages = @(
+            @{ Dir = 'build-tools'; Version = $buildTools },
+            @{ Dir = 'platforms'; Version = $platform }
+          )
+          foreach ($p in $packages) {
+            $original = Join-Path (Join-Path $source $p.Dir) $p.Version
+            $dest = Join-Path $sdk $p.Dir
+            New-Item -ItemType Directory -Path $dest -Force | Out-Null
+            if (Test-Path $original) {
+              Copy-Item -LiteralPath $original -Destination $dest -Recurse
+            }
+          }
+          if (-not (Test-Path (Join-Path $sdk "build-tools/$buildTools/aapt2.exe")) -or
+              -not (Test-Path (Join-Path $sdk "platforms/$platform/android.jar"))) {
+            $licensePath = Join-Path $source 'licenses'
+            if (Test-Path $licensePath) {
+              Copy-Item -LiteralPath $licensePath -Destination $sdk -Recurse
+            }
+            $manager = Join-Path $source 'cmdline-tools/latest/bin/sdkmanager.bat'
+            if (-not (Test-Path $manager)) { throw 'Android sdkmanager is unavailable' }
+            & $manager "--sdk_root=$sdk" "platforms;$platform" "build-tools;$buildTools"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          foreach ($file in @("build-tools/$buildTools/aapt2.exe",
+                              "build-tools/$buildTools/zipalign.exe",
+                              "build-tools/$buildTools/apksigner.bat",
+                              "platforms/$platform/android.jar")) {
+            if (-not (Test-Path (Join-Path $sdk $file))) { throw "Missing SDK file: $file" }
+          }
+          "ANDROID_HOME=$sdk" >> $env:GITHUB_ENV
+          "ANDROID_SDK_ROOT=$sdk" >> $env:GITHUB_ENV
+
+      - name: 현재 소스에서 대표 테마 빌드
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.full_build }}
+        shell: pwsh
+        run: |
+          $sample = @('bakery-light-image', 'camp-dark-image', 'acrylic-dark-image', 'neon-double')
+          python tools/gen.py --no-preview @sample
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/mix.py --template --no-preview
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($slug in ($sample + 'custom-template')) {
+            # build-one.ps1이 스크립트 끝에서 exit 하므로 자식 프로세스로 부른다.
+            powershell -NoProfile -ExecutionPolicy Bypass -File build-one.ps1 -Theme "build-src/$slug" -Dist dist
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          # 전체 빌드와 동일하게 Android 전용 템플릿은 iOS 목록에서 제외한다.
+          Remove-Item -LiteralPath 'dist/iOS/custom-template.ktheme'
+          python tools/check-release.py --sample @sample
+
+      - name: 릴리스 전 전체 빌드
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.full_build }}
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/check-release.py
+
+      # 위에서 검사 대상 ZIP/APK의 존재와 무결성을 먼저 확인했다.
+      # 기존 Node 검사들이 파일 부재를 건너뛰는 경로로 들어가면 안 된다.
+      - name: iOS 조합 및 입력/비동기 회귀검사
+        shell: pwsh
+        run: |
+          node tools/check-make.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/check-make-regression.mjs
+
+      - name: Android 서명 및 커스텀 APK 검사
+        shell: pwsh
+        run: |
+          node tools/check-apksign.mjs acrylic-dark-image
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/check-apkmix.mjs acrylic-dark-image camp-dark-image
+
+      - name: 특수문자 테마 이름 실제 Android 빌드
+        shell: pwsh
+        run: |
+          $name = 'Rock & Roll $1 --- 한글'
+          python tools/mix.py --bg camp-dark-image --bubble bakery-light-image --name $name --no-preview
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # 정식 dist/에는 테스트 테마를 절대로 넣지 않는다.
+          $nameDist = Join-Path $env:RUNNER_TEMP 'theme-name-check'
+          powershell -NoProfile -ExecutionPolicy Bypass -File build-one.ps1 -Theme 'build-src/custom' -Dist $nameDist
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $apk = Join-Path $nameDist 'android/custom.apk'
+          $aapt2 = Join-Path $env:ANDROID_SDK_ROOT 'build-tools/35.0.0/aapt2.exe'
+          [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+          $dump = & $aapt2 dump resources $apk
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (($dump -join "`n").Contains($name))) {
+            throw 'The packaged Android resource name is different from the input'
+          }

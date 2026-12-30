@@ -25,6 +25,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import themes  # noqa: E402
 import gen  # noqa: E402
+from theme_name import clean_name  # noqa: E402
 
 # 배경 쪽에서 가져오는 것. flat_list 도 여기 있다 — 목록 배경을 흐릴지 말지는
 # 그림의 성질이라 말풍선이 아니라 배경을 따라가야 한다.
@@ -102,7 +103,7 @@ def recolor_palette(t, send, recv):
 
 def mix(bg, bubble, accent=None, name='내 테마', slug='custom', send=None, recv=None):
     fam, var = themes._fam_of(bubble)
-    t = dict(bubble, key='custom1', slug=slug, name=name, note='',
+    t = dict(bubble, key='custom1', slug=slug, name=clean_name(name), note='',
              family=fam, variant=var)
 
     for k in BG_KEYS:

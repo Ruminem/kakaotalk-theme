@@ -15,6 +15,7 @@ import io
 import os
 import re
 import sys
+from theme_name import clean_name
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -26,14 +27,13 @@ LABELS = (
     ('말풍선', 'BUBBLE'),
     ('보낸 말풍선 색', 'SEND'),
     ('받은 말풍선 색', 'RECV'),
+    ('포인트색', 'ACCENT'),
     ('테마 이름', 'NAME'),
 )
 KEYS = ('BG', 'BUBBLE', 'SEND', 'RECV', 'ACCENT', 'NAME')
 
 SLUG_RE = re.compile(r'^[a-z0-9-]{1,40}$')
 HEX_RE = re.compile(r'^#[0-9A-Fa-f]{6}$')
-BAD_NAME = re.compile(r'[\\/:*?"<>|\x00-\x1f]')
-NAME_MAX = 40
 
 
 def parse_issue(body):
@@ -52,18 +52,11 @@ def parse_issue(body):
     return got
 
 
-def clean_name(v):
-    v = BAD_NAME.sub('', v or '')
-    v = ' '.join(v.split())[:NAME_MAX].strip()
-    return v or '내 테마'
-
-
 def resolve(env):
     """환경 변수 한 벌 -> 검사를 마친 값 한 벌. 어긋나면 SystemExit."""
     if env.get('EVENT') == 'issues':
         got = parse_issue(env.get('BODY') or '')
         vals = {k: got.get(label, '') for label, k in LABELS}
-        vals['ACCENT'] = ''
     else:
         vals = {k: (env.get('IN_' + k) or '').strip() for k in KEYS}
 
@@ -84,10 +77,11 @@ def check():
             u'### 말풍선\n\nneon-double\n\n'
             u'### 보낸 말풍선 색\n\n#b6ff4d\n\n'
             u'### 받은 말풍선 색\n\n_No response_\n\n'
+            u'### 포인트색\n\n#ff7aa2\n\n'
             u'### 테마 이름\n\n캠핑 어두움 이중관\n')
     v = resolve({'EVENT': 'issues', 'BODY': body})
     assert v == {'BG': 'camp-dark-image', 'BUBBLE': 'neon-double',
-                 'SEND': '#B6FF4D', 'RECV': '', 'ACCENT': '',
+                 'SEND': '#B6FF4D', 'RECV': '', 'ACCENT': '#FF7AA2',
                  'NAME': '캠핑 어두움 이중관'}, v
 
     v = resolve({'EVENT': 'workflow_dispatch', 'IN_BG': 'camp-dark-image',

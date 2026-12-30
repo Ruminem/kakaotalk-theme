@@ -40,6 +40,10 @@ if (git status --porcelain) { throw "커밋 안 된 변경이 있습니다. 먼�
 & powershell -ExecutionPolicy Bypass -File (Join-Path $root 'build.ps1')
 if ($LASTEXITCODE -ne 0) { throw "빌드 실패" }
 
+# 태그를 만들기 전에 현재 팔레트 전체의 파일명과 ZIP 무결성을 확인한다.
+& python (Join-Path $root 'tools\check-release.py')
+if ($LASTEXITCODE -ne 0) { throw "릴리스 자산 검사 실패" }
+
 # --- 자산 ---
 # 파일 이름에 버전을 넣지 않는다. README 가 releases/latest/download 로 바로 거는데,
 # 이름에 버전이 들어가면 릴리스마다 그 링크가 깨진다. 버전은 태그가 갖는다.
