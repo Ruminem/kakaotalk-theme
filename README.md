@@ -139,17 +139,17 @@ powershell -ExecutionPolicy Bypass -File build-one.ps1 -Theme build-src\custom -
 <table>
 <tr>
 <td width="33%" align="center"><a href="docs/themes/imagegen.md#user-content-클로버-우체국"><img src="assets/preview-clover-post-chat.webp" width="190"></a></td>
-<td width="33%"></td>
+<td width="33%" align="center"><a href="docs/themes/imagegen.md#user-content-토끼-소다-상점"><img src="assets/preview-bunny-soda-chat.webp" width="190"></a></td>
 <td width="33%"></td>
 </tr>
 <tr>
 <td align="center"><b><a href="docs/themes/imagegen.md#user-content-클로버-우체국"><img src="assets/icon-clover-post.png" width="20" valign="middle"> 클로버 우체국</a></b><br>편지를 전하는 양모 햄스터</td>
-<td width="33%"></td>
+<td align="center"><b><a href="docs/themes/imagegen.md#user-content-토끼-소다-상점"><img src="assets/icon-bunny-soda.png" width="20" valign="middle"> 토끼 소다 상점</a></b><br>딸기 소다와 네온 간판</td>
 <td width="33%"></td>
 </tr>
 </table>
 
-<p align="right"><a href="docs/themes/imagegen.md">ImageGen 계열 1개 전부 보기 →</a></p>
+<p align="right"><a href="docs/themes/imagegen.md">ImageGen 계열 2개 전부 보기 →</a></p>
 
 **[무늬](docs/themes/pattern.md)** — 바탕에 색과 도형만. 담백한 쪽
 
@@ -295,6 +295,20 @@ powershell -ExecutionPolicy Bypass -File build-one.ps1 -Theme build-src\custom -
 
 색상과 플랫폼은 [tools/themes.py](tools/themes.py)에서 관리합니다. 클로버 우체국은 [ImageGen 원본 PNG](tools/clover_art/)와 [배치 코드](tools/clover.py)를 함께 사용합니다. Android 적용 확인 전까지 iOS만 제공하며 두 플랫폼이 필요한 커스텀 목록에는 포함하지 않습니다.
 
+토끼 소다 상점은 [분리된 이미지](tools/bunny_art/)와 [네온 말풍선 배치 코드](tools/bunny.py)를 사용합니다. iOS에서 먼저 제공하며 Android는 준비 중입니다.
+
+### 토끼 소다 상점 동작 확인 방법
+
+Windows에서 Python과 Pillow를 준비한 뒤 저장소 루트에서 실행합니다.
+
+```powershell
+python tools/gen.py --no-preview bunny-soda
+powershell -NoProfile -ExecutionPolicy Bypass -File build-one.ps1 -Theme build-src/bunny-soda -Dist bunny-check
+python tools/check-release.py --self-test
+```
+
+빈 `bunny-check`에 `iOS/bunny-soda.ktheme` 한 개만 생성되고 검사 결과에 `release checker self-test passed`가 표시됩니다.
+
 ### 클로버 우체국 동작 확인 방법
 
 Windows에서 Python과 Pillow를 준비한 뒤 저장소 루트에서 실행합니다.
@@ -411,7 +425,7 @@ release.ps1         → 태그 + 릴리스 자산 첨부
 [Apache-2.0](LICENSE). 갖다 쓰고, 고치고, 팔아도 됨. 저작권 표기를 남기고 크게 고친 곳은
 고쳤다고 적으면 됨. MIT 와 달리 특허 허여 조항이 있어서 이걸 골랐음.
 
-그림과 말풍선은 전부 코드로 그린 것임. 남의 테마를 뜯거나 사진을 가져다 쓴 곳이 없고,
+ImageGen 계열은 생성한 PNG를 사용하고 다른 계열의 그림과 말풍선은 코드로 그렸음. 남의 테마를 뜯거나 사진을 가져다 쓴 곳이 없고,
 블록·속성 이름만 카카오 공식 가이드에서 가져왔음.
 
 빌드에 [Pillow](https://python-pillow.org)(MIT-CMU)와 [qrcode](https://github.com/lincolnloop/python-qrcode)(BSD-3-Clause)를 씀.

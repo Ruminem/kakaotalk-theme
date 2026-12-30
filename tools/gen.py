@@ -30,6 +30,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import themes  # noqa: E402
 import clover  # noqa: E402
+import bunny  # noqa: E402
 import charbubble  # noqa: E402
 import motif  # noqa: E402
 from theme_name import android_resource_text, xml_comment_label  # noqa: E402
@@ -719,6 +720,8 @@ def icon(t, size=128):
     """
     if t.get('slug') == 'clover-post':
         return clover.icon(t, size)
+    if t.get('slug') == 'bunny-soda':
+        return bunny.profile(t, 0, size)
     ss = 4
     W = size * ss
     light = _is_light(t)
@@ -990,6 +993,8 @@ def background(t, spec, w, h, flat=False):
     """
     if t.get('slug') == 'clover-post':
         return clover.background(spec, w, h)
+    if t.get('slug') == 'bunny-soda':
+        return bunny.background(t, spec, w, h)
     img = chat_bg(seeded(spec, t), w, h)
     list_bg = flat
     # 나무결처럼 방향만 있고 굴곡이 없는 질감은 흐리지 않는다. 어디서 잘라도
@@ -1509,6 +1514,8 @@ def profile_image(t, idx, px):
         return charbubble.profile(t, idx, px)
     if t.get('slug') == 'clover-post':
         return clover.profile(t, idx, px)
+    if t.get('slug') == 'bunny-soda':
+        return bunny.profile(t, idx, px)
     if t.get('bubble_style') == 'glass':
         return motif.marble(t, idx, px)
     return motif.profile(t, idx, px)
@@ -1530,6 +1537,8 @@ def bullet_color(t, idx):
     다 채웠을 때 팔레트가 한 줄로 늘어서게 한다. 받은 말풍선의 어두운 칸은
     빼고 쓴다 — 어두운 바탕에 어두운 점을 찍으면 안 보인다.
     """
+    if t.get('slug') == 'bunny-soda':
+        return ('#A2FFDC', '#FF92AC')[idx % 2]
     pals = (t['send'], t['send_alt'], t['recv_alt'])
     cols = [mid(*p) for p in pals] + [t['accent']]
     c = cols[idx % 4]

@@ -543,6 +543,9 @@ def sheet(t, side, variant, scale):
     글로우는 장을 흐림 반경보다 넉넉히 키운 뒤에 깐다(여백이 geometry 에 들어 있다).
     모양은 tools/glow.py 의 사전에서 고른다.
     """
+    if t.get('char_style') == 'bunny':
+        import bunny
+        return bunny.sheet(t, side, variant, scale)
     geo = geometry(t, variant)
     st = STYLES[t['char_style']]
     size = (int(round(geo['w'] * scale)), int(round(geo['h'] * scale)))

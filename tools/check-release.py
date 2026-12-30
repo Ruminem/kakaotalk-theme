@@ -78,6 +78,7 @@ def check(dist, slugs=None):
 
 
 def self_test():
+    assert expected_files(["bunny-soda"]) == {"iOS/bunny-soda.ktheme", "android/custom-template.apk"}
     clover = ["clover-post"]
     assert expected_files(clover) == {"iOS/clover-post.ktheme", "android/custom-template.apk"}
     sample = [themes.file_slug(themes.THEMES[0])]

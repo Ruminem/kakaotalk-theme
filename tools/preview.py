@@ -352,11 +352,16 @@ def chat(t):
     d = ImageDraw.Draw(img)
     sheets = {}
 
+    # 간판 옆 일곱 행을 승인 시안의 위치에 맞춘다. 헤더 아래에 이전 대화를 그리지 않는다.
+    soda = t.get('slug') == 'bunny-soda'
+    positions = (142, 221, 299, 406, 509, 582, 653)
+    messages = CHAT[-len(positions):] if soda else CHAT
+    nav_y = 68 if soda else NAV_Y
     rows = []
-    for i, (who, msg) in enumerate(CHAT):
+    for i, (who, msg) in enumerate(messages):
         side = 'recv' if who == 'them' else 'send'
-        first = i == 0 or CHAT[i - 1][0] != who
-        last = i == len(CHAT) - 1 or CHAT[i + 1][0] != who
+        first = i == 0 or messages[i - 1][0] != who
+        last = i == len(messages) - 1 or messages[i + 1][0] != who
         k = (side, '01' if first else '02')
         if k not in sheets:
             sheets[k] = bubble_sheet(t, *k)
@@ -372,9 +377,9 @@ def chat(t):
     y = bar_top - 12 - sum(r[6] + r[7] + r[8] for r in rows)
     unread = max(i for i, r in enumerate(rows) if r[0] == 'send')
     for i, (side, msg, last, sheet, geo, fw, fh, head, gap) in enumerate(rows):
-        y += gap
+        y = positions[i] - head if soda else y + gap
         if head:
-            avatar(img, t, i, 10, y, 36)
+            avatar(img, t, 0 if soda else i, 10, y, 36)
             text(d, 54, y + 1, NAMES[0], 12.5, rgb(t['subtext']), anchor='lt')
         fy = y + head
         fx = 53 - geo['outer'] if side == 'recv' else PW - 12 + geo['outer'] - fw
@@ -383,7 +388,7 @@ def chat(t):
 
         top, left = geo['ins'][:2]
         tc = rgb(t['recv_text'] if side == 'recv' else t['send_text'])
-        text(d, fx + left, fy + top + LINE_H / 2, msg, MSG_PT, tc, anchor='lm')
+        text(d, fx + left, fy + top + LINE_H / 2, msg, MSG_PT, tc, 500 if soda else 400, anchor='lm')
         if last:
             base = fy + fh - geo['bottom'] - 1
             tx, an = (fx + fw + 4, 'ls') if side == 'recv' else (fx - 4, 'rs')
@@ -392,16 +397,19 @@ def chat(t):
                 text(d, tx, base - 14, '1', 11, rgb(t['accent']), 600, an)
         y = fy + fh
 
-    img = edge_fade(img, t)
-    glass(img, (16, NAV_Y - 22, 92, NAV_Y + 22), t)
-    glass(img, (PW - 112, NAV_Y - 22, PW - 16, NAV_Y + 22), t)
+    if soda:
+        img.paste(rgb(t['bg']), (0, 0, W, u(108)))
+    else:
+        img = edge_fade(img, t)
+    glass(img, (16, nav_y - 22, 92, nav_y + 22), t)
+    glass(img, (PW - 112, nav_y - 22, PW - 16, nav_y + 22), t)
     d = ImageDraw.Draw(img)
     g = glyph(t)
-    ic_back(d, 35, NAV_Y, g)
-    text(d, 50, NAV_Y, '12', 17, g, 500, 'lm')
-    text(d, PW / 2, NAV_Y, NAMES[0], 17, rgb(t['text']), 600, 'mm')
-    ic_search(d, PW - 83, NAV_Y, g)
-    ic_menu(d, PW - 45, NAV_Y, g)
+    ic_back(d, 35, nav_y, g)
+    text(d, 50, nav_y, '12', 17, g, 500, 'lm')
+    text(d, PW / 2, nav_y, NAMES[0], 17, rgb(t['text']), 600, 'mm')
+    ic_search(d, PW - 83, nav_y, g)
+    ic_menu(d, PW - 45, nav_y, g)
 
     top = PH - BAR_B - BAR_H
     glass(img, (10, top, PW - 10, top + BAR_H), t)
@@ -655,7 +663,7 @@ PAGE = """<!doctype html>
 <h1>카카오톡 테마 미리보기</h1>
 <p class="note">python tools/gen.py 가 만든다. 팔레트를 고치고 다시 돌리면 이 페이지도 갱신된다.<br>
 실행화면은 안드로이드에만 있는 화면이다. iOS 테마 규격에는 스플래시 블록이 없다.<br>
-ImageGen의 클로버 우체국은 iOS에서 먼저 이용할 수 있습니다. 기존 로컬 링크는 build.ps1 실행 후 동작합니다.<br>
+ImageGen의 클로버 우체국과 토끼 소다 상점은 iOS에서 먼저 이용할 수 있습니다. 기존 로컬 링크는 build.ps1 실행 후 동작합니다.<br>
 배경과 말풍선을 따로 골라 섞으려면 <a href="make.html" style="color:#4FD1B0">커스텀 테마 제작</a>.</p>
 %s
 </html>

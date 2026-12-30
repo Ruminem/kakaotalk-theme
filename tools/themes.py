@@ -40,7 +40,7 @@ chat_bg
 
 import re
 
-VERSION = '0.39.2'
+VERSION = '0.39.3'
 
 THEMES = [
     dict(
@@ -839,6 +839,7 @@ CATEGORY_FILE = {
 # 조용히 맨 뒤로 빠지면 README 에서 통째로 사라진 것을 한참 뒤에 안다.
 CATEGORY = {
     '클로버 우체국': 'ImageGen',
+    '토끼 소다 상점': 'ImageGen',
     '먹빛 민트': '무늬',
     '크림 라떼': '무늬',
     '믹스드': '무늬',
@@ -2774,6 +2775,16 @@ _clover = dict(ios_only=True, key='clover293', slug='clover-post', name='클로�
 _clover['send'] = _clover['send_alt'] = ('#FFD8B7','#FFB88F')
 _clover['recv'] = _clover['recv_alt'] = ('#FFFEFA','#FBF3E6')
 THEMES.append(_clover)
+
+_bunny = dict(key='bunny294',slug='bunny-soda',name='토끼 소다 상점',family='토끼 소다 상점',
+       variant='배경',note='딸기 소다와 네온 간판',ios_only=True,bg='#191119',bg_deep='#220E19',
+       surface='#28161F',pressed='#4A2232',border='#603340',text='#FFF3DB',subtext='#F6DFCF',
+       accent='#FFCE68',accent_dim='#F89BAC',on_accent='#2B0C16',send_text='#FFF1D8',
+       recv_text='#FFF1D8',chat_bg='chat',main_bg='list',passcode_bg='passcode',
+       char_style='bunny',cell_alpha=.76)
+_bunny['send']=_bunny['send_alt']=('#57091C','#450C1E')
+_bunny['recv']=_bunny['recv_alt']=('#032B21','#092623')
+THEMES.append(_bunny)
 
 apply_category_rules()
 
