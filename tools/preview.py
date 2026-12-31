@@ -1204,9 +1204,11 @@ def generate(ts, only=None):
             body.extend(cards.pop(m['key']) for m in ms if m['key'] in cards)
     body.extend(cards.values())      # 카테고리 밖의 테마가 있으면 뒤에 붙인다
 
-    with open(os.path.join(gen.DOCS, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write(PAGE % '\n'.join(body))
-    write_readme(ts)
+    # 현재 공개 카탈로그와 README는 보관 테마 생성 대상에서 제외한다.
+    if not os.path.exists(os.path.join(gen.DOCS, 'catalog.json')):
+        with open(os.path.join(gen.DOCS, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(PAGE % '\n'.join(body))
+        write_readme(ts)
     write_theme_docs(ts)
     print('커스텀 테마 제작 목록 -> docs/themes.json (%d벌)' % write_mix_manifest(ts))
 

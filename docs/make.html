@@ -663,7 +663,7 @@ import { readZip, writeZip, crc32, inflate } from './zip.js';
       $('go').textContent = '안 됨';
       $('msg').textContent = '테마를 못 만들었음 (' + (e && e.message ? e.message : e) + '). ';
       var link = document.createElement('a');
-      link.href = REPO + '/releases/latest'; link.textContent = '릴리스에서 받기';
+      link.href = REPO + '/releases/tag/v0.39.3'; link.textContent = '릴리스에서 받기';
       $('msg').appendChild(link);
     });
   }

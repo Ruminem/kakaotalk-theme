@@ -74,6 +74,9 @@
     location.replace('https://github.com/Ruminem/kakaotalk-theme/releases/latest');
     return;
   }
+  // 이전 파일은 최신 릴리스에 없어도 공유 시트의 같은 출처 경로를 유지한다.
+  var current = ["cat-stationery.ktheme", "star-embroidery.ktheme", "snow-train.ktheme", "peach-jelly.ktheme", "clover-post.ktheme", "penguin-gelato.ktheme", "jelly-aquarium.ktheme", "star-arcade.ktheme", "cloud-station.ktheme", "bunny-soda.ktheme"];
+  if (current.indexOf(f) < 0) RELEASE = 'https://github.com/Ruminem/kakaotalk-theme/releases/download/v0.39.3/';
   var slug = f.slice(0, -'.ktheme'.length);
   var fileUrl = new URL(FILES + f, location.href).href;
 

@@ -1,8 +1,6 @@
 # 카카오톡 테마
 
-직접 만든 카카오톡 테마 모음임. iOS(`.ktheme`)와 안드로이드(`.apk`) 양쪽으로 냄.
-
-색은 팔레트 표 한 곳에서만 관리하고, CSS·`colors.xml`·이미지·미리보기가 전부 거기서 생성됨.
+현재 갤러리는 일반 5종과 네온 5종을 iOS 전용으로 제공합니다. [기존 Android 및 iOS 보관본](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.3)도 유지합니다.
 
 > [!IMPORTANT]
 > **안드로이드는 권장하지 않음. 이 저장소는 사실상 iOS 전용으로 봐야 함.**
@@ -124,9 +122,18 @@ powershell -ExecutionPolicy Bypass -File build-one.ps1 -Theme build-src\custom -
 
 ## 테마
 
-받는 링크는 항상 **최신 릴리스**를 가리킴. 지난 버전은 [릴리스 목록](https://github.com/Ruminem/kakaotalk-theme/releases)에 있음.
-카테고리마다 대표 셋만 보임. 나머지 계열과 받기 링크·화면 그림은 **카테고리 문서**에 있음.
-실행화면 그림은 **안드로이드에만 있음** — iOS 테마 규격에는 스플래시 블록이 아예 없음.
+[일반 5종과 네온 5종 보기](https://ruminem.github.io/kakaotalk-theme/docs/index.html) · [iOS 10종](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.5)
+
+### 동작 확인 방법
+
+기존 전체 생성 명령은 보관본용입니다. 현재 공개 목록은 docs/catalog.json에서 관리합니다. Python 3.11 이상에서 새 10종 폴더와 v0.39.3 설치 파일 폴더를 준비한 후 다음 명령으로 새 출력 폴더를 구성합니다.
+
+    python tools/stage_catalog.py current archive new-site/files
+
+해시와 CRC 검증 후 iOS 10개와 기존 iOS 292개, 제작용 APK 169개가 준비되어야 합니다. 공개 사이트는 main에서 Pages를 수동 실행합니다.
+
+<details>
+<summary>이전 테마 목록과 설치 안내</summary>
 
 <!-- THEMES:START -->
 
@@ -288,6 +295,8 @@ powershell -ExecutionPolicy Bypass -File build-one.ps1 -Theme build-src\custom -
 <p align="right"><a href="docs/themes/pixel.md">도트 계열 5개 전부 보기 →</a></p>
 
 <!-- THEMES:END -->
+
+</details>
 
 ---
 

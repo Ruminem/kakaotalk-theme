@@ -62,7 +62,7 @@ const AND = 'Mozilla/5.0 (Linux; Android 14; SM-S928N) AppleWebKit/537.36 Chrome
 const KAKAO = 'Mozilla/5.0 (Linux; Android 14; SM-S928N; wv) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36 KAKAOTALK';
 const PC = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131 Safari/537.36';
 const PAGE = 'https://ruminem.github.io/kakaotalk-theme/docs/install.html';
-const LATEST = 'https://github.com/Ruminem/kakaotalk-theme/releases/latest';
+const LATEST = 'https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.3';
 
 let fail = 0;
 function ok(name, cond, extra) {
@@ -85,7 +85,7 @@ console.log('2) 보통 안드로이드 + ?f=');
      /보안 위험 자동 차단 끄기/.test(r.html) && /출처를 알 수 없는 앱 허용/.test(r.html), r.html);
   ok('받기 단추가 잠겨 있다', /id="get"/.test(r.html) && /btn primary off/.test(r.html), r.html);
   ok('릴리스 자산을 가리킨다',
-     r.html.includes('releases/latest/download/neonsign-a.apk'), r.html);
+     r.html.includes('releases/download/v0.39.3/neonsign-a.apk'), r.html);
   ok('삼성 기기를 알아본다', /내 폰이 삼성/.test(r.html), r.html);
   ok('되돌리기 안내는 처음엔 접혀 있다', /class="back hide"/.test(r.html), r.html);
   ok('미리보기 그림이 붙는다', /preview-neonsign-a-chat\.webp/.test(r.html), r.html);
@@ -121,7 +121,7 @@ for (const bad of ['?f=City_Glow.apk', '?f=../evil.apk', '?f=x.ktheme', '?f=%2Fe
 console.log('5) 안드로이드가 아니면 안내할 것이 없다');
 {
   const r = run({ ua: PC, search: '?f=neonsign-a.apk', href: PAGE + '?f=neonsign-a.apk' });
-  ok('파일로 바로 보낸다', /releases\/latest\/download\/neonsign-a\.apk$/.test(r.replaced || ''), r.replaced);
+  ok('파일로 바로 보낸다', /releases\/download\/v0\.39\.3\/neonsign-a\.apk$/.test(r.replaced || ''), r.replaced);
 }
 
 console.log(fail ? '\n실패 ' + fail + '건' : '\n전부 통과');
