@@ -51,7 +51,7 @@ def tinted(data, hexcolor, neon):
     im.save(buf, 'PNG')
     return buf.getvalue()
 
-def build(row, base, out):
+def build(row, base, out, *, images=None):
     slug = row['slug']
     filename = slug+'.ktheme'
     data = (base/filename).read_bytes()
@@ -62,6 +62,8 @@ def build(row, base, out):
     replacements = {'Images/chatroomBubble%s01@%dx.png' % (side, scale): color
                     for side,color in zip(('Receive','Send'),COLORS[slug])
                     for scale in (2,3)}
+    if images is not None:
+        replacements = dict(images)
     payload, directory = bytearray(), bytearray()
     with ZipFile(io.BytesIO(data)) as z:
         if z.comment or data[-22:-18]!=b'PK\x05\x06' or row['id'].encode() not in z.read(CSS):
@@ -81,7 +83,7 @@ def build(row, base, out):
             if item.filename in replacements:
                 if item.compress_type!=ZIP_DEFLATED:
                     raise ValueError('expected deflated PNG')
-                image = tinted(z.read(item),replacements.pop(item.filename),row['category']=='네온')
+                image = replacements.pop(item.filename) if images is not None else tinted(z.read(item),replacements.pop(item.filename),row['category']=='네온')
                 encoder = zlib.compressobj(wbits=-15)
                 raw = encoder.compress(image)+encoder.flush()
                 fields = (zlib.crc32(image),len(raw),len(image))

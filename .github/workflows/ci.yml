@@ -47,6 +47,13 @@ jobs:
       - name: iOS 첫 말풍선과 원본 패키지 보존 검사
         run: python tools/test_first_bubble.py
 
+      - name: iOS 네온 5종 재현 및 ZIP 메타데이터 확인
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.39.7 --dir "$env:RUNNER_TEMP/ios397" --pattern '*.ktheme'
+          python tools/test_neon398.py "$env:RUNNER_TEMP/ios397"
+
       - name: 입력, 팔레트, 선택, 캐시, 락 검사
         shell: pwsh
         run: |

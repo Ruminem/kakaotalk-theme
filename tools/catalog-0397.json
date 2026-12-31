@@ -1,0 +1,122 @@
+[
+  {
+    "code": "G2R",
+    "slug": "cat-stationery",
+    "category": "일반",
+    "name": "고양이 필사 문구점",
+    "description": "책상 위의 작은 고양이와 잉크빛 손글씨",
+    "id": "com.kakao.talk.theme.cat_stationery",
+    "file": "cat-stationery.ktheme",
+    "sha256": "5d2c85c913cac523538e6d57e863d6b1aea1e243764705d22d24d891af193b28",
+    "bytes": 6506090,
+    "png": 69
+  },
+  {
+    "code": "G8R",
+    "slug": "star-embroidery",
+    "category": "일반",
+    "name": "별을 수놓는 고양이",
+    "description": "보랏빛 밤에 한 땀씩 수놓은 별",
+    "id": "com.kakao.talk.theme.star_embroidery",
+    "file": "star-embroidery.ktheme",
+    "sha256": "ddb88a0a9477b1964b08caad3e5ac3d032d881eb6f857d6f74edbca03a9a6ce8",
+    "bytes": 9113155,
+    "png": 69
+  },
+  {
+    "code": "G5R",
+    "slug": "snow-train",
+    "category": "일반",
+    "name": "첫눈 마을 열차",
+    "description": "눈 내리는 마을을 달리는 겨울 열차",
+    "id": "com.kakao.talk.theme.snow_train",
+    "file": "snow-train.ktheme",
+    "sha256": "77446b01aab885df83b6156eb266499f9b5eca5a53155b7cfe9e071e01f38c62",
+    "bytes": 7259996,
+    "png": 69
+  },
+  {
+    "code": "G6R",
+    "slug": "peach-jelly",
+    "category": "일반",
+    "name": "복숭아 젤리 소풍",
+    "description": "말랑한 복숭아 젤리와 분홍빛 소풍",
+    "id": "com.kakao.talk.theme.peach_jelly",
+    "file": "peach-jelly.ktheme",
+    "sha256": "003fc7e3b8a32518e1a0a40cea32c5dc7ba7d8f6a476ec15777a4be102aae34d",
+    "bytes": 4424403,
+    "png": 69
+  },
+  {
+    "code": "C",
+    "slug": "clover-post",
+    "category": "일반",
+    "name": "클로버 우체국",
+    "description": "네 잎 클로버가 전하는 작은 편지",
+    "id": "com.kakao.talk.theme.clover_post",
+    "file": "clover-post.ktheme",
+    "sha256": "b4aa61013379c58ab7428482f9f3c5652ecdfbeb0c85cb02ba45967d5f242fa5",
+    "bytes": 6409328,
+    "png": 69
+  },
+  {
+    "code": "N4R",
+    "slug": "penguin-gelato",
+    "category": "네온",
+    "name": "펭귄 젤라토",
+    "description": "딸기빛 유리와 시원한 아이스블루",
+    "id": "com.kakao.talk.theme.penguin_gelato",
+    "file": "penguin-gelato.ktheme",
+    "sha256": "f11272238f74afce0ed32f78bb745289ad82fcb68781d2035be9f51ed0b98d79",
+    "bytes": 3552603,
+    "png": 69
+  },
+  {
+    "code": "N5R",
+    "slug": "jelly-aquarium",
+    "category": "네온",
+    "name": "해파리 수족관",
+    "description": "깊은 바닷속 해파리의 푸른 궤적",
+    "id": "com.kakao.talk.theme.jelly_aquarium",
+    "file": "jelly-aquarium.ktheme",
+    "sha256": "6248befc32c55241499889ad3385e68ef5e6e0bf7510c7e73282802622b70529",
+    "bytes": 3182559,
+    "png": 69
+  },
+  {
+    "code": "N6R",
+    "slug": "star-arcade",
+    "category": "네온",
+    "name": "별빛 오락실",
+    "description": "픽셀 별과 라임빛 이중 네온",
+    "id": "com.kakao.talk.theme.star_arcade",
+    "file": "star-arcade.ktheme",
+    "sha256": "61f99dcf619a67fc4833562dcbd6ecc7b0c4df64dc31ce7986fa8d24dfb12b5a",
+    "bytes": 3119251,
+    "png": 69
+  },
+  {
+    "code": "N8R",
+    "slug": "cloud-station",
+    "category": "네온",
+    "name": "구름 기차역",
+    "description": "구름 위를 지나는 노을빛 열차",
+    "id": "com.kakao.talk.theme.cloud_station",
+    "file": "cloud-station.ktheme",
+    "sha256": "48fedf91fadd59a04930bae8988696f5ebf2e7bbc8a8f9161867b355932f8837",
+    "bytes": 3466622,
+    "png": 69
+  },
+  {
+    "code": "B",
+    "slug": "bunny-soda",
+    "category": "네온",
+    "name": "토끼 소다 상점",
+    "description": "딸기 소다와 민트색 네온 간판",
+    "id": "com.kakao.talk.theme.bunny_soda",
+    "file": "bunny-soda.ktheme",
+    "sha256": "0d0ec54832452277d884155c3f42efe048ffbb08ddc5f202c32f48c390c2e9dd",
+    "bytes": 7930152,
+    "png": 69
+  }
+]

@@ -67,8 +67,8 @@
     "description": "딸기빛 유리와 시원한 아이스블루",
     "id": "com.kakao.talk.theme.penguin_gelato",
     "file": "penguin-gelato.ktheme",
-    "sha256": "f11272238f74afce0ed32f78bb745289ad82fcb68781d2035be9f51ed0b98d79",
-    "bytes": 3552603,
+    "sha256": "9798c392c6354469cf95c452229d39a087199c773111903ecdc7dea3abf3b2ec",
+    "bytes": 3434966,
     "png": 69
   },
   {
@@ -79,8 +79,8 @@
     "description": "깊은 바닷속 해파리의 푸른 궤적",
     "id": "com.kakao.talk.theme.jelly_aquarium",
     "file": "jelly-aquarium.ktheme",
-    "sha256": "6248befc32c55241499889ad3385e68ef5e6e0bf7510c7e73282802622b70529",
-    "bytes": 3182559,
+    "sha256": "0b0e1c8efa4f95359440fd6ac9484e310f0027189598829f21ab259d0a45f411",
+    "bytes": 3084642,
     "png": 69
   },
   {
@@ -88,11 +88,11 @@
     "slug": "star-arcade",
     "category": "네온",
     "name": "별빛 오락실",
-    "description": "픽셀 별과 라임빛 이중 네온",
+    "description": "픽셀 별과 라임빛 네온 밑줄",
     "id": "com.kakao.talk.theme.star_arcade",
     "file": "star-arcade.ktheme",
-    "sha256": "61f99dcf619a67fc4833562dcbd6ecc7b0c4df64dc31ce7986fa8d24dfb12b5a",
-    "bytes": 3119251,
+    "sha256": "18b2a11ce5ec71b179633d4d174b4c0ca8e3e87623a1ee85fc999f7bc6d7b537",
+    "bytes": 2926546,
     "png": 69
   },
   {
@@ -103,8 +103,8 @@
     "description": "구름 위를 지나는 노을빛 열차",
     "id": "com.kakao.talk.theme.cloud_station",
     "file": "cloud-station.ktheme",
-    "sha256": "48fedf91fadd59a04930bae8988696f5ebf2e7bbc8a8f9161867b355932f8837",
-    "bytes": 3466622,
+    "sha256": "93136c77c5b4c8c3cf1a9c01435f09e3cea166f7c88a8662501819d641090a92",
+    "bytes": 3346203,
     "png": 69
   },
   {
@@ -115,8 +115,8 @@
     "description": "딸기 소다와 민트색 네온 간판",
     "id": "com.kakao.talk.theme.bunny_soda",
     "file": "bunny-soda.ktheme",
-    "sha256": "0d0ec54832452277d884155c3f42efe048ffbb08ddc5f202c32f48c390c2e9dd",
-    "bytes": 7930152,
+    "sha256": "f5fcc9ace62d2de6d9e6d5ef387c42ae04ddeb5f3f0a965b5752438e159c57cb",
+    "bytes": 7818794,
     "png": 69
   }
 ]

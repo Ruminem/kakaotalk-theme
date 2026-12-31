@@ -1,5 +1,14 @@
 # 카카오톡 테마
 
+## iOS v0.39.8 동작 확인 방법
+
+Python과 Pillow를 설치하고 빈 경로에서 다음 명령을 실행한다. 일반 5종은 그대로 복사하고 네온 5종은 PNG만 교체한다. 두 테스트가 OK이고 catalog.json의 10개 해시와 일치해야 한다.
+
+    gh release download v0.39.7 --dir ios397 --pattern "*.ktheme"
+    python tools/neon398.py ios397 ios398
+    python tools/test_first_bubble.py
+    python tools/test_neon398.py ios397
+
 현재 갤러리는 일반 5종과 네온 5종을 iOS 전용으로 제공합니다. [기존 Android 및 iOS 보관본](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.3)도 유지합니다.
 
 > [!IMPORTANT]
