@@ -42,7 +42,7 @@ jobs:
         run: |
           set -eu
           gh release download v0.39.3 --dir "$RUNNER_TEMP/archive" --pattern '*.ktheme' --pattern '*.apk'
-          gh release download v0.39.6 --dir "$RUNNER_TEMP/current"
+          gh release download v0.39.7 --dir "$RUNNER_TEMP/current"
           python3 tools/stage_catalog.py "$RUNNER_TEMP/current" "$RUNNER_TEMP/archive" _site/files
 
       - uses: actions/configure-pages@v5

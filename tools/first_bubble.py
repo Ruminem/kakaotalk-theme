@@ -1,11 +1,11 @@
-"""Build iOS 0.39.6 from the ten immutable v0.39.5 packages, offline."""
-import argparse, hashlib, io, json, re
+"""Build iOS 0.39.7 from the ten immutable v0.39.5 packages, offline."""
+import argparse, hashlib, io, json, struct, zlib
 from pathlib import Path
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from zipfile import ZipFile, ZIP_DEFLATED
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-# Receive, Send. The 02 and selected-group images retain their original bytes.
+# Receive, Send. Preserve 02 and all CSS, including Clover's selected-state mapping.
 COLORS = {
     'cat-stationery': ('ABDFCE', 'DCC2F1'),
     'star-embroidery': ('383568', 'FFF9DF'),
@@ -57,34 +57,50 @@ def build(row, base, out):
     data = (base/filename).read_bytes()
     if sha(data) != row['sha256']:
         raise ValueError('v0.39.5 hash mismatch: '+slug)
+    # The pinned packages are single-disk ZIP32 without descriptors or comments.
+    # Copy local records verbatim except the four first-bubble payloads.
+    replacements = {'Images/chatroomBubble%s01@%dx.png' % (side, scale): color
+                    for side,color in zip(('Receive','Send'),COLORS[slug])
+                    for scale in (2,3)}
+    payload, directory = bytearray(), bytearray()
     with ZipFile(io.BytesIO(data)) as z:
-        src = {n:z.read(n) for n in z.namelist()}
-    css, count = re.subn(rb"theme-version: '0\.39\.[23]'", b"theme-version: '0.39.6'", src[CSS])
-    if count != 1 or row['id'].encode() not in css:
-        raise ValueError(slug+' metadata')
-    dest = dict(src)
-    for side, color in zip(('Receive','Send'), COLORS[slug]):
-        old = 'chatroomBubble'+side+'01'
-        new = old
-        if slug == 'clover-post':
-            # Group-selected also uses 01. Leave that reference unchanged.
-            new = old+'Accent'
-            key = ("-ios-background-image: '"+old+".png'").encode()
-            if css.count(key) != 1:
-                raise ValueError(slug+' CSS')
-            css = css.replace(key,key.replace(old.encode(),new.encode()))
-        for scale in (2,3):
-            suffix = '@%dx.png'%scale
-            dest['Images/'+new+suffix] = tinted(src['Images/'+old+suffix],color,row['category']=='네온')
-    dest[CSS] = css
-    file = out/filename
-    with ZipFile(file,'x') as z:
-        for n, value in dest.items():
-            info = ZipInfo(n)
-            info.create_system = 3
-            z.writestr(info,value,compress_type=ZIP_DEFLATED)
-    return dict(row,sha256=sha(file.read_bytes()),bytes=file.stat().st_size,
-                png=sum(n.endswith('.png') for n in dest))
+        if z.comment or data[-22:-18]!=b'PK\x05\x06' or row['id'].encode() not in z.read(CSS):
+            raise ValueError(slug+' metadata')
+        pos = z.start_dir
+        for item in z.infolist():
+            start = item.header_offset
+            if item.flag_bits or data[start:start+4]!=b'PK\x03\x04' or data[pos:pos+4]!=b'PK\x01\x02':
+                raise ValueError('unsupported ZIP header')
+            header_end = start+30+sum(struct.unpack_from('<HH',data,start+26))
+            next_pos = pos+46+sum(struct.unpack_from('<HHH',data,pos+28))
+            local = bytearray(data[start:header_end])
+            central = bytearray(data[pos:next_pos])
+            pos = next_pos
+            struct.pack_into('<I',central,42,len(payload))
+            raw = data[header_end:header_end+item.compress_size]
+            if item.filename in replacements:
+                if item.compress_type!=ZIP_DEFLATED:
+                    raise ValueError('expected deflated PNG')
+                image = tinted(z.read(item),replacements.pop(item.filename),row['category']=='네온')
+                encoder = zlib.compressobj(wbits=-15)
+                raw = encoder.compress(image)+encoder.flush()
+                fields = (zlib.crc32(image),len(raw),len(image))
+                struct.pack_into('<III',local,14,*fields)
+                struct.pack_into('<III',central,16,*fields)
+            payload.extend(local)
+            payload.extend(raw)
+            directory.extend(central)
+        if replacements or pos!=len(data)-22:
+            raise ValueError('unexpected ZIP layout')
+    end = bytearray(data[-22:])
+    struct.pack_into('<I',end,16,len(payload))
+    result = bytes(payload+directory+end)
+    with ZipFile(io.BytesIO(result)) as check:
+        if check.testzip() is not None:
+            raise ValueError('CRC mismatch')
+    with (out/filename).open('xb') as f:
+        f.write(result)
+    return dict(row,sha256=sha(result),bytes=len(result))
 
 def main():
     ap = argparse.ArgumentParser()

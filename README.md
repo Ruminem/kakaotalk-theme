@@ -122,7 +122,9 @@ powershell -ExecutionPolicy Bypass -File build-one.ps1 -Theme build-src\custom -
 
 ## 테마
 
-[일반 5종과 네온 5종 보기](https://ruminem.github.io/kakaotalk-theme/docs/index.html) · [iOS 10종](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.6) · [이전 iOS 10종](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.5)
+[일반 5종과 네온 5종 보기](https://ruminem.github.io/kakaotalk-theme/docs/index.html) · [iOS 10종](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.7) · [이전 iOS 10종](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.5)
+
+v0.39.6에서 카카오톡 다운로드에 실패했다면 v0.39.7 파일을 새로 받아 주세요. v0.39.7은 정상본의 압축 구조와 CSS를 유지해 테마 내부에는 기존 버전이 표시될 수 있습니다. 고양이 필사 문구점은 iPhone에서 확인했고, 나머지 9종은 파일 구조를 검사했습니다.
 
 같은 사람이 연달아 말할 때 첫 말풍선과 단독 메시지만 강조합니다. 일반 테마는 보조색, 네온은 기존 빛과 어울리는 색을 씁니다.
 

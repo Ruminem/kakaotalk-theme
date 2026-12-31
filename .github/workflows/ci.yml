@@ -44,6 +44,9 @@ jobs:
       - name: Python 의존성
         run: python -m pip install --disable-pip-version-check Pillow==13.0.0 PyYAML==6.0.3
 
+      - name: iOS 첫 말풍선과 원본 패키지 보존 검사
+        run: python tools/test_first_bubble.py
+
       - name: 입력, 팔레트, 선택, 캐시, 락 검사
         shell: pwsh
         run: |
