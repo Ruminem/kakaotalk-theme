@@ -2,7 +2,7 @@
 
 ## iOS v0.39.8 동작 확인 방법
 
-Python과 Pillow를 설치하고 빈 경로에서 다음 명령을 실행한다. 일반 5종은 그대로 복사하고 네온 5종은 PNG만 교체한다. 두 테스트가 OK이고 catalog.json의 10개 해시와 일치해야 한다.
+Windows x64의 CPython 3.14.6과 Pillow 12.3.0을 설치하고 빈 경로에서 다음 명령을 실행한다. 압축 결과까지 재현하려면 zlib-ng 1.3.1을 포함한 해당 Windows 배포판을 사용한다. 일반 5종은 그대로 복사하고 네온 5종은 PNG만 교체한다. 두 테스트가 OK이고 catalog.json의 10개 해시와 일치해야 한다.
 
     gh release download v0.39.7 --dir ios397 --pattern "*.ktheme"
     python tools/neon398.py ios397 ios398
