@@ -7,8 +7,8 @@
     "description": "책상 위의 작은 고양이와 잉크빛 손글씨",
     "id": "com.kakao.talk.theme.cat_stationery",
     "file": "cat-stationery.ktheme",
-    "sha256": "f10d1f9f3f79098a256371b732b97a400de8e7cec1ae3aa5a91dd15980f6cfe7",
-    "bytes": 6505524,
+    "sha256": "2e19f04f83440409e46b414290d6a1bc3039e4101751f97949f37492c56e9cab",
+    "bytes": 6506091,
     "png": 69
   },
   {
@@ -19,8 +19,8 @@
     "description": "보랏빛 밤에 한 땀씩 수놓은 별",
     "id": "com.kakao.talk.theme.star_embroidery",
     "file": "star-embroidery.ktheme",
-    "sha256": "d0b19d859db9937e96c3a7b4a9d844529f8c02d2f8891b0ff419c2a1f4444c13",
-    "bytes": 9120612,
+    "sha256": "9bbd16076d5b45510a221de0ab3682cb33b8f19d0d6a521fda95b810cedba74b",
+    "bytes": 9113155,
     "png": 69
   },
   {
@@ -31,8 +31,8 @@
     "description": "눈 내리는 마을을 달리는 겨울 열차",
     "id": "com.kakao.talk.theme.snow_train",
     "file": "snow-train.ktheme",
-    "sha256": "ba3d98a6e062188fa046d468dc51ff9101bae6f761a71d113923894a6d1e9f18",
-    "bytes": 7260429,
+    "sha256": "101745858978604ba5a37d52183eb2b5548740299087f4d688a2b88a49f523d9",
+    "bytes": 7259996,
     "png": 69
   },
   {
@@ -43,8 +43,8 @@
     "description": "말랑한 복숭아 젤리와 분홍빛 소풍",
     "id": "com.kakao.talk.theme.peach_jelly",
     "file": "peach-jelly.ktheme",
-    "sha256": "461b5a916e39602741d39e99e9c26cfda15608a0a1cfc0bfa40c0483682a0f5a",
-    "bytes": 4424341,
+    "sha256": "40eb0852733ab0e927121ecd87868bf4f1f0dda269a6e42cd7e61921d232d31d",
+    "bytes": 4424402,
     "png": 69
   },
   {
@@ -55,9 +55,9 @@
     "description": "네 잎 클로버가 전하는 작은 편지",
     "id": "com.kakao.talk.theme.clover_post",
     "file": "clover-post.ktheme",
-    "sha256": "e15b85093c152b206ab647a173d7e87bb01d601dbd3e053774b6023448f8b8e0",
-    "bytes": 6409395,
-    "png": 69
+    "sha256": "cce52c67486731b0eaa0448580cdfd947f2822a462aa60a6095827fc3e4c429f",
+    "bytes": 6420603,
+    "png": 73
   },
   {
     "code": "N4R",
@@ -67,8 +67,8 @@
     "description": "딸기빛 유리와 시원한 아이스블루",
     "id": "com.kakao.talk.theme.penguin_gelato",
     "file": "penguin-gelato.ktheme",
-    "sha256": "d2ccc87dc16f3817763bc598f7d89bbb71d6fd471ca3c68913bb07e0d97a42f8",
-    "bytes": 3551726,
+    "sha256": "51c507aa275d43fec0ff2c6e1591fd07d0df8d1f77918a0370605d5dc225abec",
+    "bytes": 3552574,
     "png": 69
   },
   {
@@ -79,8 +79,8 @@
     "description": "깊은 바닷속 해파리의 푸른 궤적",
     "id": "com.kakao.talk.theme.jelly_aquarium",
     "file": "jelly-aquarium.ktheme",
-    "sha256": "8df7e9545b7cf23301f19e2d39286a55f8d265dc0061ea5474ccdcfe4fa89ca3",
-    "bytes": 3181359,
+    "sha256": "387f8ad7f56c2ebd4055d222a42d2e8dd4b47f0bb3546f1a6e78cc3ffe484634",
+    "bytes": 3182537,
     "png": 69
   },
   {
@@ -91,8 +91,8 @@
     "description": "픽셀 별과 라임빛 이중 네온",
     "id": "com.kakao.talk.theme.star_arcade",
     "file": "star-arcade.ktheme",
-    "sha256": "ec3ace579d65b0ceec2d9ff085abe11aa9a0f60195a76ea7d2f6baec4ada46b1",
-    "bytes": 3118076,
+    "sha256": "9f2b05ee45d69f1b9397015714bdd39a16c5ac77313c2dcca320533aefc66fdf",
+    "bytes": 3119247,
     "png": 69
   },
   {
@@ -103,8 +103,8 @@
     "description": "구름 위를 지나는 노을빛 열차",
     "id": "com.kakao.talk.theme.cloud_station",
     "file": "cloud-station.ktheme",
-    "sha256": "ef1a136e1da40659d4ce6e5b85b06e4701b4c0e6eaecd351b7b1b9f029974c30",
-    "bytes": 3465692,
+    "sha256": "2cbe80c7e6d239cd3448ee226239e397151c6bac2e38eb41217a582ef5056330",
+    "bytes": 3466624,
     "png": 69
   },
   {
@@ -115,8 +115,8 @@
     "description": "딸기 소다와 민트색 네온 간판",
     "id": "com.kakao.talk.theme.bunny_soda",
     "file": "bunny-soda.ktheme",
-    "sha256": "e0566b99b4d5cda48c985b1f0541d732a9ec818d6c1fc99491bea12970a2e67b",
-    "bytes": 7932477,
+    "sha256": "298168fe38c6e58d881717cdfc096e6a3bc6a63fc9fc962224a67d6bcc1b4b92",
+    "bytes": 7930154,
     "png": 69
   }
 ]

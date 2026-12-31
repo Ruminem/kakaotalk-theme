@@ -122,7 +122,16 @@ powershell -ExecutionPolicy Bypass -File build-one.ps1 -Theme build-src\custom -
 
 ## 테마
 
-[일반 5종과 네온 5종 보기](https://ruminem.github.io/kakaotalk-theme/docs/index.html) · [iOS 10종](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.5)
+[일반 5종과 네온 5종 보기](https://ruminem.github.io/kakaotalk-theme/docs/index.html) · [iOS 10종](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.6) · [이전 iOS 10종](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.5)
+
+같은 사람이 연달아 말할 때 첫 말풍선과 단독 메시지만 강조합니다. 일반 테마는 보조색, 네온은 기존 빛과 어울리는 색을 씁니다.
+
+Python 3.11 이상과 Pillow로 v0.39.5 릴리스 10종이 담긴 폴더에서 새 폴더로 다시 만듭니다.
+
+    python -X utf8 tools/first_bubble.py original current
+    python -X utf8 tools/test_first_bubble.py
+
+입력 해시가 다르면 중단합니다. 출력은 iOS 파일 10개와 표준 출력의 카탈로그이며 테스트는 OK가 나와야 합니다. PNG 압축 환경에 따라 해시가 달라질 수 있으므로 사이트 구성에는 해당 버전 릴리스 파일을 사용합니다.
 
 ### 동작 확인 방법
 

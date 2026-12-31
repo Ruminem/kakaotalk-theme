@@ -136,7 +136,7 @@
   // share() 는 탭이 만든 일시적 활성화를 소비하는데 창이 짧아서, 누른 뒤에 받기 시작하면
   // 느린 회선에서 NotAllowedError 로 떨어진다.
   var file = null;
-  fetch(FILES + f, { cache: 'force-cache' })
+  fetch(FILES + f, { cache: current.indexOf(f) < 0 ? 'force-cache' : 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
     .then(function (b) {
       file = new File([b], f, { type: 'application/octet-stream' });

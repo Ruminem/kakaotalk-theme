@@ -12,8 +12,12 @@ def plan():
     apk={t['slug']+'.apk' for t in mixed}|{'custom-template.apk'}
     if len(active)!=10 or len(keep)!=10 or any(not f.endswith('.ktheme') for f in keep):
         raise ValueError('iOS payload')
-    if set(keep)&set(old)!={'clover-post.ktheme','bunny-soda.ktheme'} or any(keep[f]!=old[f] for f in set(keep)&set(old)):
-        raise ValueError('preserved iOS pair')
+    baseline=json.loads((ROOT/'tools/catalog-0395.json').read_text(encoding='utf8'))
+    previous={t['file']:t['sha256'] for t in baseline}
+    if len(baseline)!=10 or previous.keys()!=keep.keys() or any(keep[f]==previous[f] for f in keep):
+        raise ValueError('expected ten updated iOS files')
+    if set(keep)&set(old)!={'clover-post.ktheme','bunny-soda.ktheme'} or any(previous[f]!=old[f] for f in set(keep)&set(old)):
+        raise ValueError('archived iOS pair')
     if len(old)!=587 or len(legacy)!=292 or len(mixed)!=168 or len(apk)!=169:
         raise ValueError('archive inventory')
     if not all(t['slug']+'.ktheme' in legacy for t in mixed):
