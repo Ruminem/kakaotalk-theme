@@ -46,7 +46,7 @@ class FirstBubble(unittest.TestCase):
         active, legacy = plan()
         self.assertEqual(active['cat-stationery.ktheme'],
                          '5d2c85c913cac523538e6d57e863d6b1aea1e243764705d22d24d891af193b28')
-        self.assertEqual((len(active),len(legacy)), (10,461))
+        self.assertEqual((len(active),len(legacy)), (13,461))
         self.assertFalse(active.keys() & legacy.keys())
 
     def test_corrupt_source(self):

@@ -10,11 +10,14 @@ def plan():
     keep={t['file']:t['sha256'] for t in active}
     legacy={f:h for f,h in old.items() if f.endswith('.ktheme') and f not in keep}
     apk={t['slug']+'.apk' for t in mixed}|{'custom-template.apk'}
-    if len(active)!=10 or len(keep)!=10 or any(not f.endswith('.ktheme') for f in keep):
+    if len(active)!=13 or len(keep)!=13 or any(not f.endswith('.ktheme') for f in keep):
         raise ValueError('iOS payload')
+    frozen=json.loads((ROOT/'tools/catalog-0398.json').read_text(encoding='utf8'))
+    if len(frozen)!=10 or active[:10]!=frozen or {r['file']:r['sha256'] for r in active[10:] if r['category']=='수공예'}!={'knit-cloud.ktheme': '1d0a498bbe41cb7d05887db6f3037e43ce42ec76002ee693fb22af4d3a771d9d', 'stitch-garden.ktheme': 'f51f485530cec4f30355e9a437cf9c9e2ef9b52b6f8104449b02d6817145d372', 'felt-bear.ktheme': '4dc2ecccd3fdc389bb34d6226bdb17507c8b99afb6aff644a94aa8052241dfc7'}:
+        raise ValueError('unexpected iOS release files')
     baseline=json.loads((ROOT/'tools/catalog-0395.json').read_text(encoding='utf8'))
     previous={t['file']:t['sha256'] for t in baseline}
-    if len(baseline)!=10 or previous.keys()!=keep.keys() or any(keep[f]==previous[f] for f in keep):
+    if len(baseline)!=10 or previous.keys()!={r['file'] for r in frozen} or any(keep[f]==previous[f] for f in previous):
         raise ValueError('expected ten updated iOS files')
     if set(keep)&set(old)!={'clover-post.ktheme','bunny-soda.ktheme'} or any(previous[f]!=old[f] for f in set(keep)&set(old)):
         raise ValueError('archived iOS pair')
@@ -31,7 +34,7 @@ def plan():
 def stage(current,archive,out):
     active,legacy=plan()
     if {x.name for x in current.iterdir()}!=set(active):
-        raise ValueError('current must contain exactly the 10 iOS files')
+        raise ValueError('current must contain exactly the 13 iOS files')
     out.mkdir(parents=True,exist_ok=False)
     for src,listing in ((current,active),(archive,legacy)):
         for name,expected in sorted(listing.items()):
@@ -42,7 +45,7 @@ def stage(current,archive,out):
             with zipfile.ZipFile(file) as z:
                 if z.testzip() is not None:raise ValueError('CRC '+name)
             shutil.copyfile(file,out/name)
-    print('10 current + 292 legacy iOS + 169 legacy APK in same-origin files/')
+    print('13 current + 292 legacy iOS + 169 legacy APK in same-origin files/')
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     for key in ['current','archive','out']:parser.add_argument(key,type=Path)

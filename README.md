@@ -1,15 +1,24 @@
 # 카카오톡 테마
 
+## iOS v0.39.9 동작 확인 방법
+
+[갤러리](https://ruminem.github.io/kakaotalk-theme/docs/)에서 수공예를 선택하면 뜨개 구름 공방, 자수 꽃 정원, 펠트 곰돌이 마을이 표시됩니다. 대화방, 채팅 목록, 잠금 화면을 전환할 수 있습니다. 수공예 3종은 패키지 검증을 마쳤고 iPhone 실기 적용은 미확인입니다.
+
+    gh release download v0.39.9 --dir ios399 --pattern "*.ktheme"
+    python tools/stage_catalog.py ios399 archive0393 staged399
+
+Python 3.11 이상과 v0.39.3 보관 파일 폴더 archive0393이 필요합니다. SHA-256과 CRC 검증 후 현행 13종, 기존 iOS 292종, APK 169개가 준비됩니다.
+
 ## iOS v0.39.8 동작 확인 방법
 
-Windows x64의 CPython 3.14.6과 Pillow 12.3.0을 설치하고 빈 경로에서 다음 명령을 실행한다. 압축 결과까지 재현하려면 zlib-ng 1.3.1을 포함한 해당 Windows 배포판을 사용한다. 일반 5종은 그대로 복사하고 네온 5종은 PNG만 교체한다. 두 테스트가 OK이고 catalog.json의 10개 해시와 일치해야 한다.
+Windows x64의 CPython 3.14.6과 Pillow 12.3.0을 설치하고 빈 경로에서 다음 명령을 실행한다. 압축 결과까지 재현하려면 zlib-ng 1.3.1을 포함한 해당 Windows 배포판을 사용한다. 일반 5종은 그대로 복사하고 네온 5종은 PNG만 교체한다. 두 테스트가 OK이고 tools/catalog-0398.json의 10개 해시와 일치해야 한다.
 
     gh release download v0.39.7 --dir ios397 --pattern "*.ktheme"
     python tools/neon398.py ios397 ios398
     python tools/test_first_bubble.py
     python tools/test_neon398.py ios397
 
-현재 갤러리는 일반 5종과 네온 5종을 iOS 전용으로 제공합니다. [기존 Android 및 iOS 보관본](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.3)도 유지합니다.
+현재 갤러리는 일반 5종, 네온 5종, 수공예 3종을 iOS 전용으로 제공합니다. [기존 Android 및 iOS 보관본](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.3)도 유지합니다.
 
 > [!IMPORTANT]
 > **안드로이드는 권장하지 않음. 이 저장소는 사실상 iOS 전용으로 봐야 함.**
@@ -131,7 +140,7 @@ powershell -ExecutionPolicy Bypass -File build-one.ps1 -Theme build-src\custom -
 
 ## 테마
 
-[일반 5종과 네온 5종 보기](https://ruminem.github.io/kakaotalk-theme/docs/index.html) · [iOS 10종](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.7) · [이전 iOS 10종](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.5)
+[iOS 테마 13종 보기](https://ruminem.github.io/kakaotalk-theme/docs/index.html) · [iOS 13종](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.9) · [이전 iOS 10종](https://github.com/Ruminem/kakaotalk-theme/releases/tag/v0.39.5)
 
 v0.39.6에서 카카오톡 다운로드에 실패했다면 v0.39.7 파일을 새로 받아 주세요. v0.39.7은 정상본의 압축 구조와 CSS를 유지해 테마 내부에는 기존 버전이 표시될 수 있습니다. 고양이 필사 문구점은 iPhone에서 확인했고, 나머지 9종은 파일 구조를 검사했습니다.
 

@@ -20,7 +20,7 @@ class TestNeon(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             base=Path(sys.argv_base)
             out=Path(tmp)/'out'
-            self.assertEqual(make(base,out),json.loads((ROOT/'docs/catalog.json').read_text(encoding='utf8')))
+            self.assertEqual(make(base,out),json.loads((ROOT/'tools/catalog-0398.json').read_text(encoding='utf8')))
             item=next(r for r in BASE if r['slug']=='star-arcade')
             data=(out/item['file']).read_bytes()
             broken=bytearray(data)

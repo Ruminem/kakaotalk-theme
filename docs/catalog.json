@@ -118,5 +118,41 @@
     "sha256": "f5fcc9ace62d2de6d9e6d5ef387c42ae04ddeb5f3f0a965b5752438e159c57cb",
     "bytes": 7818794,
     "png": 69
+  },
+  {
+    "code": "H1",
+    "slug": "knit-cloud",
+    "category": "수공예",
+    "name": "뜨개 구름 공방",
+    "description": "폭신한 뜨개 구름과 노란 실타래",
+    "id": "com.kakao.talk.theme.knit_cloud",
+    "file": "knit-cloud.ktheme",
+    "sha256": "1d0a498bbe41cb7d05887db6f3037e43ce42ec76002ee693fb22af4d3a771d9d",
+    "bytes": 7352449,
+    "png": 69
+  },
+  {
+    "code": "H2",
+    "slug": "stitch-garden",
+    "category": "수공예",
+    "name": "자수 꽃 정원",
+    "description": "살구빛 리넨에 수놓은 꽃과 꿀벌",
+    "id": "com.kakao.talk.theme.stitch_garden",
+    "file": "stitch-garden.ktheme",
+    "sha256": "f51f485530cec4f30355e9a437cf9c9e2ef9b52b6f8104449b02d6817145d372",
+    "bytes": 8132748,
+    "png": 69
+  },
+  {
+    "code": "H3",
+    "slug": "felt-bear",
+    "category": "수공예",
+    "name": "펠트 곰돌이 마을",
+    "description": "빨간 목도리를 두른 펠트 곰돌이",
+    "id": "com.kakao.talk.theme.felt_bear",
+    "file": "felt-bear.ktheme",
+    "sha256": "4dc2ecccd3fdc389bb34d6226bdb17507c8b99afb6aff644a94aa8052241dfc7",
+    "bytes": 6825399,
+    "png": 69
   }
 ]
