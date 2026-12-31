@@ -46,7 +46,37 @@ def stage(current,archive,out):
                 if z.testzip() is not None:raise ValueError('CRC '+name)
             shutil.copyfile(file,out/name)
     print('13 current + 292 legacy iOS + 169 legacy APK in same-origin files/')
+def stage_diorama(source, out):
+    rows = json.loads((ROOT / 'docs/diorama-ios.json').read_text(encoding='utf8'))
+    expected = {
+        f'diorama-{theme}-{mode}.ktheme'
+        for theme in ('whale', 'bookshop', 'lemon-train', 'greenhouse')
+        for mode in ('light', 'dark')
+    }
+    if len(rows) != len(expected) or {row['file'] for row in rows} != expected:
+        raise ValueError('unexpected diorama manifest')
+    if {item.name for item in source.iterdir()} != expected:
+        raise ValueError('unexpected diorama release assets')
+    for row in rows:
+        file = source / row['file']
+        target = out / file.name
+        if target.exists():
+            raise ValueError('diorama path collision: ' + file.name)
+        with file.open('rb') as stream:
+            digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+        if digest != row['sha256'] or file.stat().st_size != row['bytes']:
+            raise ValueError('diorama checksum: ' + file.name)
+        with zipfile.ZipFile(file) as package:
+            if package.testzip() or 'KakaoTalkTheme.css' not in package.namelist():
+                raise ValueError('diorama package: ' + file.name)
+        shutil.copyfile(file, target)
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     for key in ['current','archive','out']:parser.add_argument(key,type=Path)
-    stage(**vars(parser.parse_args()))
+    parser.add_argument('--diorama', type=Path)
+    args = parser.parse_args()
+    stage(args.current, args.archive, args.out)
+    if args.diorama:
+        stage_diorama(args.diorama, args.out)
