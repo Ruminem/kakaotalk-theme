@@ -72,11 +72,38 @@ def stage_diorama(source, out):
         shutil.copyfile(file, target)
 
 
+def stage_texture(source, out):
+    rows = json.loads((ROOT / 'docs/texture-ios.json').read_text(encoding='utf8'))
+    expected = {row['file'] for row in rows}
+    if len(rows) != 9 or len(expected) != 9 or {p.name for p in source.iterdir()} != expected:
+        raise ValueError('unexpected texture release inventory')
+    for row in rows:
+        name = row['file']
+        if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*\.ktheme', name):
+            raise ValueError('invalid texture filename ' + name)
+        file, target = source / name, out / name
+        if target.exists():
+            raise ValueError('texture path collision ' + name)
+        data = file.read_bytes()
+        if hashlib.sha256(data).hexdigest() != row['sha256'] or len(data) != row['bytes']:
+            raise ValueError('texture checksum ' + name)
+        with zipfile.ZipFile(file) as package:
+            entries = package.namelist()
+            if package.testzip() or entries[:2] != ['Images/', 'KakaoTalkTheme.css']:
+                raise ValueError('invalid texture package ' + name)
+            if len(entries) != 71 or not all(re.fullmatch(r'Images/[A-Za-z0-9@]+\.png', n) for n in entries[2:]):
+                raise ValueError('unexpected texture resource inventory ' + name)
+        shutil.copyfile(file, target)
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     for key in ['current','archive','out']:parser.add_argument(key,type=Path)
     parser.add_argument('--diorama', type=Path)
+    parser.add_argument('--texture', type=Path)
     args = parser.parse_args()
     stage(args.current, args.archive, args.out)
     if args.diorama:
         stage_diorama(args.diorama, args.out)
+    if args.texture:
+        stage_texture(args.texture, args.out)

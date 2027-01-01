@@ -44,7 +44,8 @@ jobs:
           gh release download v0.39.3 --dir "$RUNNER_TEMP/archive" --pattern '*.ktheme' --pattern '*.apk'
           gh release download v0.39.9 --dir "$RUNNER_TEMP/current"
           gh release download v0.40.0-diorama --dir "$RUNNER_TEMP/diorama" --pattern '*.ktheme'
-          python3 tools/stage_catalog.py "$RUNNER_TEMP/current" "$RUNNER_TEMP/archive" _site/files --diorama "$RUNNER_TEMP/diorama"
+          gh release download v0.40.1-texture --dir "$RUNNER_TEMP/texture" --pattern '*.ktheme'
+          python3 tools/stage_catalog.py "$RUNNER_TEMP/current" "$RUNNER_TEMP/archive" _site/files --diorama "$RUNNER_TEMP/diorama" --texture "$RUNNER_TEMP/texture"
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
